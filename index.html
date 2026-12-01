@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katherine Joy Macebulan - Activity 6</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>KATHERINE JOY MACEBULAN</h1>
+    <p>Temperature &amp; Humidity Monitoring System</p>
+  </header>
+
+  <!-- FIREBASE STATUS -->
+  <div id="firebaseStatus" class="status status-error">
+    Firebase Status: Connecting...
+  </div>
+
+  <!-- CURRENT SENSOR VALUES -->
+  <section class="current-section">
+
+    <div class="sensor-card temperature-card">
+      <h2>🌡️ Temperature</h2>
+      <div id="currentTemperature" class="sensor-value">-- °C</div>
+    </div>
+
+    <div class="sensor-card humidity-card">
+      <h2>💧 Humidity</h2>
+      <div id="currentHumidity" class="sensor-value">-- %</div>
+    </div>
+
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <div class="dashboard-layout">
+
+    <!-- LEFT SIDE -->
+    <div class="dashboard-main">
+
+      <!-- SENSOR GRAPH -->
+      <section class="card">
+
+        <div class="section-header">
+          <h2>Sensor Graph</h2>
+          <a class="wifi-link" href="/wifi.html">
+            📶 WiFi Settings
+          </a>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="sensorChart"></canvas>
+        </div>
+
+      </section>
+
+      <!-- SENSOR HISTORY -->
+      <section class="card">
+
+        <div class="history-header">
+          <h2>Sensor History</h2>
+
+          <button id="toggleHistory" class="purple-button">
+            Show History
+          </button>
+        </div>
+
+        <div id="historyContent" class="hidden">
+
+          <div class="history-controls">
+
+            <label for="historyDate">Select Date:</label>
+
+            <select id="historyDate">
+              <option value="">Select Date</option>
+            </select>
+
+            <span id="recordCount">0 records</span>
+
+          </div>
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                </tr>
+              </thead>
+
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="3">
+                    Waiting for sensor data...
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- RIGHT SIDE: RELAY CONTROLS -->
+    <aside class="card relay-section">
+
+      <div class="relay-heading">
+        <h2>Relay Control Panel</h2>
+        <span class="relay-subtitle">
+          ESP32 Output Control
+        </span>
+      </div>
+
+      <div class="relay-grid">
+
+        <!-- RELAY 1 -->
+        <div class="relay-card">
+
+          <div class="relay-icon">💡</div>
+
+          <h3>Relay 1</h3>
+
+          <p id="led1Status" class="relay-status">
+            OFF
+          </p>
+
+          <button
+            id="led1Button"
+            class="relay-button"
+            type="button">
+            Turn ON
+          </button>
+
+        </div>
+
+        <!-- RELAY 2 -->
+        <div class="relay-card">
+
+          <div class="relay-icon">💡</div>
+
+          <h3>Relay 2</h3>
+
+          <p id="led2Status" class="relay-status">
+            OFF
+          </p>
+
+          <button
+            id="led2Button"
+            class="relay-button"
+            type="button">
+            Turn ON
+          </button>
+
+        </div>
+
+      </div>
+
+      <p id="relayMessage" class="relay-message">
+        Relay controls are ready.
+      </p>
+
+    </aside>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Katherine Activity 6 | DHT11 Monitoring System</p>
+  </footer>
+
+</div>
+
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- FIREBASE SCRIPT -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
