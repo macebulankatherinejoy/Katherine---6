@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Katherine WiFi Manager</title>
+
+  <link rel="icon" href="data:,">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      background:
+        radial-gradient(circle at top left, #eadcff, transparent 35%),
+        radial-gradient(circle at bottom right, #d7b5ff, transparent 35%),
+        linear-gradient(135deg, #f7f0ff, #eee2ff);
+
+      color: #54208c;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+
+      background: white;
+
+      padding: 30px;
+
+      border-radius: 20px;
+
+      box-shadow: 0 12px 30px rgba(112, 54, 190, 0.18);
+
+      border-top: 6px solid #ec4899;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .wifi-icon {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 23px;
+      margin: 0 0 10px;
+
+      color: #54208c;
+
+      font-weight: 800;
+    }
+
+    .header p {
+      margin: 0;
+
+      color: #8b5cc7;
+
+      font-size: 14px;
+
+      line-height: 1.6;
+    }
+
+    .connection-status {
+      padding: 12px;
+
+      margin-bottom: 22px;
+
+      border-radius: 10px;
+
+      text-align: center;
+
+      background: #f3e8ff;
+
+      color: #7c3aed;
+
+      font-size: 13px;
+
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+
+      margin-bottom: 8px;
+
+      font-size: 14px;
+
+      font-weight: bold;
+
+      color: #54208c;
+    }
+
+    input {
+      width: 100%;
+
+      padding: 13px 14px;
+
+      border: 2px solid #d8c1ff;
+
+      border-radius: 9px;
+
+      background: #fdfbff;
+
+      color: #54208c;
+
+      font-size: 15px;
+
+      outline: none;
+
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #7c3aed;
+
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.10);
+    }
+
+    input::placeholder {
+      color: #b49aca;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .show-password {
+      position: absolute;
+
+      right: 12px;
+
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      border: none;
+
+      background: transparent;
+
+      color: #9333ea;
+
+      font-size: 12px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+    }
+
+    .save-button {
+      width: 100%;
+
+      padding: 14px;
+
+      margin-top: 5px;
+
+      border: none;
+
+      border-radius: 10px;
+
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+
+      color: white;
+
+      font-size: 15px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+
+      box-shadow: 0 7px 18px rgba(124, 58, 237, 0.20);
+
+      transition: 0.2s;
+    }
+
+    .save-button:hover {
+      transform: translateY(-2px);
+
+      opacity: 0.92;
+    }
+
+    .info-box {
+      margin-top: 22px;
+
+      padding: 15px;
+
+      border-radius: 10px;
+
+      background: #fdf2f8;
+
+      border-left: 4px solid #ec4899;
+    }
+
+    .info-box h3 {
+      margin: 0 0 8px;
+
+      font-size: 14px;
+
+      color: #be185d;
+    }
+
+    .info-box p {
+      margin: 0;
+
+      font-size: 12px;
+
+      line-height: 1.7;
+
+      color: #8b5cc7;
+    }
+
+    .ip-address {
+      margin-top: 18px;
+
+      text-align: center;
+
+      font-size: 13px;
+
+      color: #8b5cc7;
+    }
+
+    .ip-address strong {
+      color: #7c3aed;
+    }
+
+    footer {
+      text-align: center;
+
+      margin-top: 25px;
+
+      font-size: 12px;
+
+      color: #a78bca;
+    }
+
+    @media (max-width: 480px) {
+
+      .container {
+        padding: 23px;
+      }
+
+      .header h1 {
+        font-size: 20px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+      <div class="wifi-icon">📶</div>
+
+      <h1>KATHERINE WIFI MANAGER</h1>
+
+      <p>
+        Temperature &amp; Humidity Monitoring System
+      </p>
+
+    </div>
+
+    <!-- STATUS -->
+
+    <div class="connection-status">
+
+      ESP32 Access Point: Katherine_WiFi_
+
+    </div>
+
+    <!-- WIFI FORM -->
+
+    <form action="/save" method="POST">
+
+      <div class="form-group">
+
+        <label for="ssid">
+          WiFi Name (SSID)
+        </label>
+
+        <input
+          type="text"
+          id="ssid"
+          name="ssid"
+          placeholder="Enter your WiFi name"
+          required
+          autocomplete="off"
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="pass">
+          WiFi Password
+        </label>
+
+        <div class="password-wrapper">
+
+          <input
+            type="password"
+            id="pass"
+            name="pass"
+            placeholder="Enter your WiFi password"
+            autocomplete="off"
+          >
+
+          <button
+            type="button"
+            class="show-password"
+            onclick="togglePassword()"
+          >
+            SHOW
+          </button>
+
+        </div>
+
+      </div>
+
+      <button
+        type="submit"
+        class="save-button"
+      >
+        SAVE WIFI SETTINGS
+      </button>
+
+    </form>
+
+    <!-- INFORMATION -->
+
+    <div class="info-box">
+
+      <h3>Important Information</h3>
+
+      <p>
+        1. Enter your home WiFi name and password.<br>
+        2. Click SAVE WIFI SETTINGS.<br>
+        3. The ESP32 will restart automatically.<br>
+        4. Check the Serial Monitor for your new IP address.<br>
+        5. Open that IP address to access the dashboard.
+      </p>
+
+    </div>
+
+    <!-- IP ADDRESS -->
+
+    <div class="ip-address">
+
+      Setup Address:<br>
+
+      <strong>http://192.168.4.1</strong>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+      Katherine Activity 6<br>
+      ESP32 WiFi Configuration
+
+    </footer>
+
+  </div>
+
+  <script>
+
+    function togglePassword() {
+
+      const passwordInput = document.getElementById("pass");
+
+      const showButton = document.querySelector(".show-password");
+
+      if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+        showButton.textContent = "HIDE";
+
+      } else {
+
+        passwordInput.type = "password";
+
+        showButton.textContent = "SHOW";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
